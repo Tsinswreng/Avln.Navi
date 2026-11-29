@@ -7,18 +7,18 @@
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="Tsinswreng.CsCore" Version="0.0.1-alpha" />
+		<ProjectReference Include="../../../CsCore/proj/Tsinswreng.CsCore/Tsinswreng.CsCore.csproj" />
 		<Compile Include="../TypeAlias.cs" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="Avalonia" Version="11.2.1" />
+		<PackageReference Include="Avalonia" Version="12.1.1" />
 		<!-- <PackageReference Include="Avalonia.Themes.Fluent" /> -->
 		<!-- <PackageReference Include="Avalonia.Fonts.Inter" /> -->
-		<!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-		<PackageReference Include="Avalonia.Diagnostics" Version="11.2.1">
+		<!-- Avalonia 12 起，調試支持改由 AvaloniaUI.DiagnosticsSupport 提供（Avalonia.Diagnostics 不支援 v12）。 -->
+		<PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.0">
 			<IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
 			<PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
 		</PackageReference>
-		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2"/>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
 	</ItemGroup>
 </Project>
